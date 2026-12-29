@@ -8,7 +8,7 @@ function Experience({ openJobs, onToggle, language, onPick }) {
         const open = openJobs.includes(job.id);
 
         return (
-          <li key={job.id} id={job.id} className={open ? "job open" : "job"}>
+          <li key={job.id} id={job.id} className={open ? "job panel open" : "job panel"}>
             <h3>
               <button
                 type="button"

@@ -75,7 +75,11 @@ function LogDemo() {
 
   return (
     <div className="demo">
-      <h4>Try to break it</h4>
+      <div className="demo-bar">
+        <span aria-hidden="true"></span>
+        <h4>logkv demo.db</h4>
+      </div>
+      <p>Try to break it. Save something, then kill it mid-write.</p>
 
       <form
         onSubmit={(event) => {

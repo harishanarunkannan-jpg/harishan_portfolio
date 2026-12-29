@@ -45,7 +45,7 @@ function Project({ project, language, onPick, onZoom }) {
   return (
     <article
       id={project.id}
-      className={project.featured ? "project featured" : "project"}
+      className={project.featured ? "project panel featured" : "project panel"}
     >
       {project.demo ? (
         <LogDemo />
@@ -65,17 +65,6 @@ function Project({ project, language, onPick, onZoom }) {
           ))}
         </ul>
 
-        {project.results && (
-          <dl className="results">
-            {project.results.map((result) => (
-              <div key={result.label}>
-                <dt>{result.label}</dt>
-                <dd>{result.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-
         <Stack item={project} language={language} onPick={onPick} />
 
         {(project.repo || project.aiAssisted) && (
@@ -89,6 +78,17 @@ function Project({ project, language, onPick, onZoom }) {
           </p>
         )}
       </div>
+
+      {project.results && (
+        <dl className="results">
+          {project.results.map((result) => (
+            <div key={result.label}>
+              <dt>{result.label}</dt>
+              <dd>{result.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </article>
   );
 }

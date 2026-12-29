@@ -1,4 +1,7 @@
-/* All of the site's content lives here. */
+/*
+  All of the site's content lives here.
+  "node" is an item's short name and place, in percent, on the map at the top.
+*/
 
 import novaNumbers from "../projects/nova/screenshots/chrome-numbers.png";
 import novaListen from "../projects/nova/screenshots/windows-listen.png";
@@ -248,6 +251,7 @@ export const skills = [
 export const experience = [
   {
     id: "electra",
+    node: { name: "Electra", x: 15, y: 69 },
     role: "Full-Stack Developer Intern",
     org: "Electra Projects, Riipen Level UP",
     dates: "Nov 2026 to Dec 2026",
@@ -262,6 +266,7 @@ export const experience = [
   },
   {
     id: "momentummind",
+    node: { name: "MomentumMind", x: 27, y: 85 },
     role: "Full-Stack Developer Intern",
     org: "MomentumMind Research",
     dates: "Jan 2026 to Apr 2026",
@@ -276,6 +281,7 @@ export const experience = [
   },
   {
     id: "all-time-greek",
+    node: { name: "All Time Greek", x: 52, y: 95 },
     role: "Full-Stack Web Developer",
     org: "All Time Greek Website Creation",
     dates: "Oct 2025 to present",
@@ -288,6 +294,7 @@ export const experience = [
   },
   {
     id: "nwac",
+    node: { name: "NWAC", x: 74, y: 85 },
     role: "Web Designer & Publisher",
     org: "NWAC, remote",
     dates: "Jun 2025 to Sep 2026",
@@ -301,6 +308,7 @@ export const experience = [
   },
   {
     id: "software-tester",
+    node: { name: "Tester", x: 86, y: 69 },
     role: "Software Tester",
     org: "Independent",
     dates: "Jun 2026 to Aug 2026",
@@ -343,6 +351,7 @@ export const activities = [
 export const projects = [
   {
     id: "nova",
+    node: { name: "Nova", x: 50, y: 6 },
     title: "Nova",
     kind: "Voice assistant",
     dates: "Dec 2026",
@@ -368,6 +377,7 @@ export const projects = [
   },
   {
     id: "hopscotch",
+    node: { name: "Hopscotch", x: 79, y: 14 },
     title: "Hopscotch",
     kind: "News search engine",
     dates: "Dec 2026",
@@ -393,6 +403,7 @@ export const projects = [
   },
   {
     id: "logkv",
+    node: { name: "LogKV", x: 90, y: 31 },
     title: "LogKV",
     kind: "Crash-safe key-value store",
     dates: "Dec 2026",
@@ -414,6 +425,7 @@ export const projects = [
   },
   {
     id: "taskflow",
+    node: { name: "TaskFlow", x: 21, y: 14 },
     title: "TaskFlow",
     kind: "Project management app",
     dates: "Oct 2026",
@@ -429,6 +441,7 @@ export const projects = [
   },
   {
     id: "tiger-detailing",
+    node: { name: "Tiger Detailing", x: 15, y: 31 },
     title: "Tiger Detailing",
     kind: "Car detailing booking platform",
     dates: "Jul 2026",
@@ -444,6 +457,7 @@ export const projects = [
   },
   {
     id: "light-pollution",
+    node: { name: "Light Sensor", x: 86, y: 50 },
     title: "Light Pollution Measuring Device",
     kind: "Team engineering project",
     dates: "Jan 2026 to Apr 2026",
@@ -458,6 +472,7 @@ export const projects = [
   },
   {
     id: "ventilation-fan",
+    node: { name: "Fan CAD", x: 12, y: 50 },
     title: "Ventilation Fan",
     kind: "Engineering 1050 CAD project",
     dates: "Oct 2025 to Nov 2025",

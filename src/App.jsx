@@ -8,23 +8,12 @@ import {
   sections,
   skills,
 } from "./data";
+import Core from "./Core";
 import Experience from "./Experience";
 import LanguageButtons from "./LanguageButtons";
-import LanguagePicker from "./LanguagePicker";
 import Lightbox from "./Lightbox";
 import Project from "./Project";
-
-function initialTheme() {
-  try {
-    const saved = localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") return saved;
-  } catch {
-    // Storage can be blocked. Fall back to the system setting.
-  }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
+import Typing from "./Typing";
 
 /* The section crossing the upper part of the screen, for the menu. */
 function useCurrentSection() {
@@ -49,26 +38,29 @@ function useCurrentSection() {
 }
 
 function App() {
-  const [theme, setTheme] = useState(initialTheme);
   const [language, setLanguage] = useState("JavaScript");
   const [openJobs, setOpenJobs] = useState([experience[0].id]);
   const [zoomed, setZoomed] = useState(null);
   const [copied, setCopied] = useState(false);
   const current = useCurrentSection();
 
+  // Lets the glow on the page and on panels follow the pointer.
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
-
-  function toggleTheme() {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // The choice still applies until the page is closed.
+    function follow(event) {
+      if (event.pointerType !== "mouse") return;
+      const root = document.documentElement.style;
+      root.setProperty("--x", `${event.clientX}px`);
+      root.setProperty("--y", `${event.clientY}px`);
+      const panel = event.target.closest?.(".panel");
+      if (panel) {
+        const box = panel.getBoundingClientRect();
+        panel.style.setProperty("--px", `${event.clientX - box.left}px`);
+        panel.style.setProperty("--py", `${event.clientY - box.top}px`);
+      }
     }
-  }
+    window.addEventListener("pointermove", follow, { passive: true });
+    return () => window.removeEventListener("pointermove", follow);
+  }, []);
 
   function toggleJob(id) {
     setOpenJobs((open) =>
@@ -100,11 +92,13 @@ function App() {
       <a className="skip" href="#about">
         Skip to content
       </a>
+      <div className="backdrop" aria-hidden="true"></div>
 
       <header className="bar">
         <div className="wrap">
-          <a className="bar-name" href="#top">
-            Harishan Arunkannan
+          <a className="bar-name" href="#top" aria-label="Harishan Arunkannan, top of page">
+            <b>HA</b>
+            <span>HARISHAN</span>
           </a>
           <nav aria-label="Sections">
             {sections.map((section) => (
@@ -117,108 +111,132 @@ function App() {
               </a>
             ))}
           </nav>
-          <button type="button" className="theme" onClick={toggleTheme}>
-            {theme === "dark" ? "Light mode" : "Dark mode"}
-          </button>
+          <a className="bar-resume" href={links.resume} target="_blank" rel="noopener noreferrer">
+            Resume
+          </a>
         </div>
       </header>
 
       <main>
-        <section className="hero" id="top">
-          <div className="wrap">
-            <div className="hero-text">
-              <h1>
-                Harishan <span>Arunkannan</span>
-              </h1>
-              <p>
-                I'm a Software Engineering student at Western University. I
-                build web apps, search tools and software that is easier for
-                people to use.
-              </p>
-              <div className="hero-links">
-                <a className="button" href={links.resume} target="_blank" rel="noopener noreferrer">
-                  Resume
-                </a>
-                <a href={links.github} target="_blank" rel="noopener noreferrer">
-                  GitHub
-                </a>
-                <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
-                  LinkedIn
-                </a>
-              </div>
+        <section className="hero wrap" id="top">
+          <div className="hero-text">
+            <p className="status">
+              <i aria-hidden="true"></i>
+              SYSTEM ONLINE <span>~/harishan_arunkannan</span>
+            </p>
+            <h1>
+              Harishan <span>Arunkannan</span>
+            </h1>
+            <Typing />
+            <p className="intro">
+              Software Engineering student at Western University. I build
+              practical software and engineering projects that combine
+              creativity, problem solving and real-world impact.
+            </p>
+            <div className="actions">
+              <a className="button" href="#projects">
+                See my projects
+              </a>
+              <a className="button plain" href={links.github} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+              <a className="button plain" href={links.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
             </div>
-            <LanguagePicker {...shared} onOpen={openMatch} />
+            <p className="pick" id="pick-label">
+              Pick a language to see where I've used it
+            </p>
+            <div className="tiles" role="group" aria-labelledby="pick-label">
+              <LanguageButtons names={languages} {...shared} />
+            </div>
           </div>
+          <Core language={language} onOpen={openMatch} />
         </section>
 
-        <section id="about" className="wrap split">
-          <h2>About</h2>
+        <section id="about" className="wrap">
+          <p className="label">01 / About</p>
+          <h2>
+            Who <span>I Am</span>
+          </h2>
           <div className="about">
             <p>
-              I enjoy working across both software and hardware, learning new
-              technologies, and turning ideas into things people can use.
+              I'm Harishan, a Software Engineering student. I enjoy working
+              across both software and hardware, learning new technologies, and
+              turning ideas into projects that work.
             </p>
             <dl>
-              <div>
+              <div className="panel">
                 <dt>Studying</dt>
-                <dd>
-                  Bachelor of Engineering Science, Software Engineering, at
-                  Western University in London, Ontario
-                </dd>
+                <dd>Software Engineering, BESc</dd>
+                <dd>Western University, London, Ontario</dd>
               </div>
-              <div>
+              <div className="panel">
                 <dt>Graduating</dt>
-                <dd>Expected 2029</dd>
+                <dd>2029</dd>
+                <dd>Expected</dd>
               </div>
-              <div>
+              <div className="panel">
                 <dt>Engineering GPA</dt>
                 <dd>2.7</dd>
               </div>
-              <div>
+              <div className="panel">
                 <dt>Based in</dt>
-                <dd>Brampton, Ontario</dd>
+                <dd>Brampton</dd>
+                <dd>Ontario</dd>
               </div>
             </dl>
           </div>
         </section>
 
-        <section id="experience" className="wrap split">
-          <h2>Experience</h2>
-          <div>
-            <Experience openJobs={openJobs} onToggle={toggleJob} {...shared} />
-            <h3 className="subhead">Activities and awards</h3>
-            <ul className="activities">
-              {activities.map((activity) => (
-                <li key={activity.title}>
-                  <h4>{activity.title}</h4>
-                  <span>{activity.dates}</span>
-                  <p>{activity.text}</p>
-                </li>
-              ))}
-            </ul>
+        <section id="experience" className="wrap">
+          <p className="label">02 / Experience</p>
+          <h2>
+            Experience & <span>Leadership</span>
+          </h2>
+          <Experience openJobs={openJobs} onToggle={toggleJob} {...shared} />
+          <h3 className="subhead">Activities and awards</h3>
+          <ul className="activities">
+            {activities.map((activity) => (
+              <li key={activity.title} className="panel">
+                <span>{activity.dates}</span>
+                <h4>{activity.title}</h4>
+                <p>{activity.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="skills" className="wrap">
+          <p className="label">03 / Skills</p>
+          <h2>
+            Technical <span>Systems</span>
+          </h2>
+          <div className="skills">
+            <div className="panel">
+              <h3>Languages</h3>
+              <div className="tiles">
+                <LanguageButtons names={languages} {...shared} />
+              </div>
+            </div>
+            {skills.map((group) => (
+              <div className="panel" key={group.title}>
+                <h3>{group.title}</h3>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </section>
 
-        <section id="skills" className="wrap split">
-          <h2>Skills</h2>
-          <dl className="skills">
-            <div>
-              <dt>Languages</dt>
-              <dd>
-                <LanguageButtons names={languages} {...shared} />
-              </dd>
-            </div>
-            {skills.map((group) => (
-              <div key={group.title}>
-                <dt>{group.title}</dt>
-                <dd>{group.items.join(", ")}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
         <section id="projects" className="wrap">
-          <h2>Projects</h2>
+          <p className="label">04 / Projects</p>
+          <h2>
+            Selected <span>Engineering Builds</span>
+          </h2>
           {featured.map((project) => (
             <Project key={project.id} project={project} onZoom={setZoomed} {...shared} />
           ))}
@@ -230,30 +248,31 @@ function App() {
         </section>
       </main>
 
-      <footer id="contact">
-        <div className="wrap">
-          <h2>Get in touch</h2>
-          <p>
-            I'm looking for new opportunities and happy to talk about any of
-            these projects.
-          </p>
-          <a className="email" href={`mailto:${links.email}`}>
-            {links.email}
+      <footer id="contact" className="wrap">
+        <p className="label">05 / Contact</p>
+        <h2>
+          Let's Build <span>Something</span>
+        </h2>
+        <p>
+          I'm looking for new opportunities and happy to talk about any of these
+          projects.
+        </p>
+        <a className="email" href={`mailto:${links.email}`}>
+          {links.email}
+        </a>
+        <div className="actions">
+          <button type="button" className="button" onClick={copyEmail}>
+            {copied ? "Copied" : "Copy email"}
+          </button>
+          <a className="button plain" href={links.resume} target="_blank" rel="noopener noreferrer">
+            Resume
           </a>
-          <div className="hero-links">
-            <button type="button" className="button" onClick={copyEmail}>
-              {copied ? "Copied" : "Copy email"}
-            </button>
-            <a href={links.resume} target="_blank" rel="noopener noreferrer">
-              Resume
-            </a>
-            <a href={links.github} target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-            <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-          </div>
+          <a className="button plain" href={links.github} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a className="button plain" href={links.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
         </div>
       </footer>
 
