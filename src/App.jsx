@@ -201,6 +201,7 @@ const projects = [
       "Voice Control",
       "Accessibility",
       "End-to-End Testing",
+      "AI-Assisted Development",
     ],
   },
 
@@ -214,7 +215,7 @@ const projects = [
       "An AI news search engine that finds articles by meaning across a collection of more than 105,000 stories.",
 
     secondary:
-      "I built a C++ vector index for fast lookup and trained a 25.7M-parameter text model in NumPy. On test headlines, top-10 retrieval improved from 73.5% with BM25 keyword search to 79.5%.",
+      "A C++ vector index handles fast lookup, backed by a 25.7M-parameter text model trained in NumPy. On test headlines, top-10 retrieval improved from 73.5% with BM25 keyword search to 79.5%.",
 
     metrics: [
       { value: "105,000+", label: "news articles indexed" },
@@ -231,6 +232,7 @@ const projects = [
       "Docker",
       "Vector Search",
       "Semantic Search",
+      "AI-Assisted Development",
     ],
   },
 
@@ -453,10 +455,9 @@ const experiences = [
       "Wrote 90+ unit and integration tests for call permissions, ring timeouts, and feed ranking. Designed and built the Calls and Feed pages with better colour contrast and English and French screen-reader labels.",
 
     languages: ["TypeScript", "SQL"],
+    software: ["PostgreSQL", "Docker", "Git", "GitHub"],
 
     tags: [
-      "PostgreSQL",
-      "Docker",
       "API Design",
       "Unit & Integration Testing",
       "Accessibility",
@@ -476,13 +477,12 @@ const experiences = [
     impact:
       "Tested MySQL data storage and retrieval, traced API responses to resolve front-end and back-end bugs, and ran usability tests that simplified navigation and input flows.",
 
-    languages: ["JavaScript", "SQL"],
+    languages: ["JavaScript", "SQL", "HTML", "CSS"],
+    software: ["React", "Node.js", "Express.js", "MySQL"],
 
     tags: [
-      "React",
-      "Node.js",
-      "Express.js",
-      "MySQL",
+      "REST APIs",
+      "Debugging",
       "Usability Testing",
     ],
   },
@@ -495,18 +495,17 @@ const experiences = [
     type: "SOFTWARE",
 
     description:
-      "Build responsive websites, using object-oriented programming in Java alongside the core web languages: HTML, CSS, and JavaScript.",
+      "Build the website for All Time Greek, a restaurant, using object-oriented programming in Java alongside the core web languages: HTML, CSS, and JavaScript.",
 
     impact:
       "Manage source code and version history with Git and GitHub.",
 
     languages: ["Java", "JavaScript", "HTML", "CSS"],
+    software: ["Git", "GitHub"],
 
     tags: [
       "Object-Oriented Programming",
       "Responsive Design",
-      "Git",
-      "GitHub",
     ],
   },
 
@@ -591,6 +590,27 @@ const experiences = [
       "Strategy",
       "Analysis",
       "Presentation",
+      "Teamwork",
+    ],
+  },
+
+  {
+    id: "08",
+    date: "2022 — 2025",
+    role: "Ontario Scholar",
+    organization: "High School Achievements",
+    type: "ACHIEVEMENT",
+
+    description:
+      "Graduated as an Ontario Scholar with a 4.0 high school GPA, and served as HSA club representative in 2023.",
+
+    impact:
+      "Three-time member of the high school soccer team, reaching the ROPSSA playoff semi-finals once.",
+
+    tags: [
+      "Academics",
+      "Soccer",
+      "Student Leadership",
       "Teamwork",
     ],
   },
@@ -1834,6 +1854,13 @@ function App() {
                 <p className="language-line">
                 <span>LANGUAGES //</span>
                 {selectedExperience.languages.join(", ")}
+              </p>
+            )}
+
+              {selectedExperience.software && (
+                <p className="language-line">
+                <span>SOFTWARE //</span>
+                {selectedExperience.software.join(", ")}
               </p>
             )}
 
