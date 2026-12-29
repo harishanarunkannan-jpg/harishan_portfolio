@@ -43,6 +43,9 @@ const emailAddress =
 const tigerRepo =
   "https://github.com/harishanarunkannan-jpg/tiger-detailing-booking-platform";
 
+const logkvRepo =
+  "https://github.com/harishanarunkannan-jpg/harishan_portfolio/tree/main/projects/logkv";
+
 const taskflowRepo =
   "https://github.com/harishanarunkannan-jpg/taskflow";
 
@@ -238,6 +241,38 @@ const projects = [
 
   {
     id: "03",
+    category: "SYSTEMS PROGRAMMING",
+    title: "LogKV",
+    date: "DEC 2026",
+    repo: logkvRepo,
+
+    description:
+      "A key-value store written from scratch in C that keeps its data intact when the program is killed in the middle of a write.",
+
+    secondary:
+      "Writes are appended to a log file and found through an in-memory hash table. Checksums catch damaged records, opening the store repairs an unfinished write, and compaction reclaims space. It includes a command-line program.",
+
+    metrics: [
+      { value: "15/15", label: "tests passed, also with memory-error checks on" },
+      { value: "0", label: "finished writes lost across 100 forced kills" },
+      { value: "676,000", label: "random reads per second on a cloud VM, file cached" },
+      { value: "0.62 s", label: "to reopen a store of 1,000,000 records" },
+    ],
+
+    languages: ["C (C11)"],
+
+    stack: [
+      "POSIX",
+      "Make",
+      "Hash Table",
+      "File I/O",
+      "Crash Recovery",
+      "AI-Assisted Development",
+    ],
+  },
+
+  {
+    id: "04",
     category: "FULL-STACK SOFTWARE",
     title: "TaskFlow",
     date: "OCT 2026",
@@ -265,7 +300,7 @@ const projects = [
   },
 
   {
-    id: "04",
+    id: "05",
     category: "FULL-STACK",
     title: "Tiger Detailing Booking Platform",
     date: "JUL 2026",
@@ -290,7 +325,7 @@ const projects = [
   },
 
   {
-    id: "05",
+    id: "06",
     category: "EMBEDDED SYSTEMS",
     title: "Light Pollution Measuring Device",
     date: "JAN 2026 — APR 2026",
@@ -323,7 +358,7 @@ const projects = [
 ];
 
 const cadProject = {
-  id: "06",
+  id: "07",
   category: "CAD / DESIGN",
   title: "Engineering 1050 Ventilation Fan",
   date: "OCT 2025 — NOV 2025",
@@ -387,6 +422,7 @@ const skillCategories = [
       "TypeScript",
       "Python",
       "SQL",
+      "C",
       "C++",
       "C#",
       "OOP",
@@ -1655,7 +1691,7 @@ function App() {
 
             <div className="stats-grid">
               {[
-                ["01", "6", "Projects Built"],
+                ["01", "7", "Projects Built"],
                 ["02", "Full-Stack", "+ Engineering"],
                 ["03", "Hands-On", "Builder"],
                 ["04", "Always", "Learning"],
