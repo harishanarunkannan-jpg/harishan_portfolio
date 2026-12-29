@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hopscotch news search</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23223a5e'/><path d='M6 18h9v9H6zM17 5h9v9h-9z' fill='none' stroke='%23ffd166' stroke-width='2.5'/></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Hopscotch</a>
+  <p id="stats" class="quiet"></p>
+</header>
+<main>
+  <form id="form" role="search">
+    <label for="q" class="sr">Search the news</label>
+    <input id="q" name="q" type="search" maxlength="300" autocomplete="off" placeholder="Describe a story in your own words" required>
+    <button type="submit">Search</button>
+  </form>
+  <div class="filters">
+    <fieldset id="modes"><legend class="sr">Search by</legend>
+      <label><input type="radio" name="mode" value="hybrid" checked><span>Hybrid</span></label>
+      <label><input type="radio" name="mode" value="semantic"><span>Meaning</span></label>
+      <label><input type="radio" name="mode" value="keyword"><span>Keywords</span></label>
+      <label><input type="radio" name="mode" value="compare"><span>Compare</span></label>
+    </fieldset>
+    <label class="pick">Section
+      <select id="category"><option value="">All sections</option></select>
+    </label>
+  </div>
+  <p id="status" role="status" class="quiet"></p>
+  <section id="start">
+    <h1>Search the news by what it means</h1>
+    <p>Type a description, even if you don’t know the words the reporter used.</p>
+    <ul id="examples"></ul>
+  </section>
+  <div id="layout" hidden>
+    <div id="results"></div>
+    <aside id="path" aria-labelledby="path-title"></aside>
+  </div>
+</main>
+<footer class="quiet">Articles: AG News, collected by Antonio Gulli, for research and non-commercial use.</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

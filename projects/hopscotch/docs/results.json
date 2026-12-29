@@ -1,0 +1,78 @@
+{
+  "articles": 122220,
+  "headlines": 7585,
+  "split": "test",
+  "parameters": 23422837,
+  "quality": {
+    "bm25": {
+      "top_1": 0.2629,
+      "top_10": 0.5498
+    },
+    "model": {
+      "top_1": 0.2219,
+      "top_10": 0.5769,
+      "top_10_gain_95": [
+        0.0178,
+        0.0367
+      ]
+    },
+    "hybrid": {
+      "top_1": 0.2737,
+      "top_10": 0.6051,
+      "top_10_gain_95": [
+        0.0489,
+        0.062
+      ]
+    }
+  },
+  "index": {
+    "build_seconds": 50.1,
+    "exact_cpp_ms": 7.5496,
+    "exact_numpy_ms": 7.9605,
+    "memory_mb": 142,
+    "simd": "avx2",
+    "settings": [
+      {
+        "ef": 16,
+        "recall_at_10": 0.886,
+        "ms": 0.0482,
+        "times_faster": 156.6
+      },
+      {
+        "ef": 32,
+        "recall_at_10": 0.9341,
+        "ms": 0.0722,
+        "times_faster": 104.6
+      },
+      {
+        "ef": 64,
+        "recall_at_10": 0.9609,
+        "ms": 0.127,
+        "times_faster": 59.4
+      },
+      {
+        "ef": 128,
+        "recall_at_10": 0.9775,
+        "ms": 0.2433,
+        "times_faster": 31.0
+      },
+      {
+        "ef": 256,
+        "recall_at_10": 0.9882,
+        "ms": 0.4816,
+        "times_faster": 15.7
+      },
+      {
+        "ef": 512,
+        "recall_at_10": 0.9942,
+        "ms": 1.1399,
+        "times_faster": 6.6
+      }
+    ]
+  },
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "python": "3.13.18",
+    "numpy": "2.5.3"
+  }
+}

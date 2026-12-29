@@ -1,0 +1,1 @@
+"""Hopscotch: semantic news search."""
