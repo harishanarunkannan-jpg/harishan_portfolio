@@ -531,7 +531,7 @@ const experiences = [
     type: "SOFTWARE",
 
     description:
-      "Build the website for All Time Greek, a restaurant, using object-oriented programming in Java alongside the core web languages: HTML, CSS, and JavaScript.",
+      "Build the website for All Time Greek, a restaurant, including services for booking meals. It uses object-oriented programming in Java alongside the core web languages: HTML, CSS, and JavaScript.",
 
     impact:
       "Manage source code and version history with Git and GitHub.",
@@ -559,6 +559,7 @@ const experiences = [
       "Organized pages based on stakeholder feedback and troubleshot presentation issues before publishing.",
 
     languages: ["HTML", "CSS", "JavaScript"],
+    software: ["Node.js"],
 
     tags: [
       "Responsive Design",
