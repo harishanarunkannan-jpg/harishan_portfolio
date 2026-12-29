@@ -9,6 +9,14 @@
       content="Harishan Arunkannan, Software Engineering student at Western University. Full-stack, AI, embedded and CAD projects."
     />
     <title>Harishan Arunkannan | Software Engineering Portfolio</title>
+    <script>
+      // Set the theme before the first paint so dark mode does not flash white.
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") ||
+          (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

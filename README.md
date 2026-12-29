@@ -25,6 +25,6 @@ npm run dev
 
 ## Where to edit
 
-- Projects, experience and skills: the lists near the top of `src/App.jsx`
-- Project card layout: `src/FeaturedProject.jsx`
+- All text, jobs, projects and skills: `src/data.js`
+- Colours and layout: `src/App.css`
 - Resume: replace `public/resume.pdf`
