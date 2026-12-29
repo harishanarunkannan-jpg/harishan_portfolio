@@ -1576,6 +1576,94 @@ button {
   font-size: 0.61rem;
 }
 
+.language-line {
+  margin:
+    0 0 18px;
+
+  color: #c7d3df;
+
+  font-family:
+    "IBM Plex Mono",
+    monospace;
+
+  font-size: 0.8rem;
+
+  line-height: 1.7;
+}
+
+.language-line span {
+  margin-right: 10px;
+
+  color: var(--green);
+
+  font-size: 0.68rem;
+}
+
+.project-date {
+  color: #8397aa;
+
+  font-family:
+    "IBM Plex Mono",
+    monospace;
+
+  font-size: 0.62rem;
+}
+
+/* PROJECT RESULTS (projects without screenshots) */
+
+.project-metrics {
+  height: 100%;
+  margin: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 12px;
+}
+
+.project-metrics > div {
+  padding: 26px;
+
+  border:
+    1px solid
+    rgba(45, 245, 255, 0.15);
+
+  border-radius: 14px;
+
+  background: #050a10;
+
+  display: flex;
+
+  flex-direction: column-reverse;
+
+  justify-content: center;
+
+  gap: 12px;
+}
+
+.project-metrics dd {
+  margin: 0;
+
+  color: var(--text);
+
+  font-size:
+    clamp(1.7rem, 3.2vw, 2.7rem);
+
+  font-weight: 700;
+
+  line-height: 1;
+}
+
+.project-metrics dt {
+  color: #8ea0b8;
+
+  font-size: 0.9rem;
+
+  line-height: 1.5;
+}
+
 /* SKILLS */
 
 .skills-grid {
@@ -1599,11 +1687,6 @@ button {
 
   background:
     rgba(7, 18, 29, 0.88);
-}
-
-.skill-card:last-child {
-  grid-column:
-    1 / -1;
 }
 
 .skill-card-header {
@@ -2684,10 +2767,6 @@ button {
       1fr;
   }
 
-  .skill-card:last-child {
-    grid-column: auto;
-  }
-
   .social-grid {
     grid-template-columns:
       1fr;
@@ -2799,6 +2878,14 @@ button {
 
   .featured-project-media {
     padding: 14px;
+  }
+
+  .project-metrics > div {
+    padding: 16px;
+  }
+
+  .project-topline {
+    flex-wrap: wrap;
   }
 
   .featured-image-wrapper {

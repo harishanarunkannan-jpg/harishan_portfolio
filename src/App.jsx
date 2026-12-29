@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import FeaturedProject from "./FeaturedProject";
 import "./App.css";
 
 /* TIGER DETAILING IMAGES */
@@ -37,7 +38,7 @@ const linkedinProfile =
   "https://www.linkedin.com/in/harishan-arunkannan-647190274/";
 
 const emailAddress =
-  "harishan.arunkannan@gmail.com";
+  "harishanarunkannan@gmail.com";
 
 const tigerRepo =
   "https://github.com/harishanarunkannan-jpg/tiger-detailing-booking-platform";
@@ -175,18 +176,82 @@ const fanGallery = [
 const projects = [
   {
     id: "01",
+    category: "ACCESSIBILITY / AI",
+    title: "Nova",
+    date: "DEC 2026",
+
+    description:
+      "A voice-first Windows app and Chrome extension designed for seniors and people with arthritis or limited dexterity.",
+
+    secondary:
+      "Nova wakes on a spoken word even while minimized, controls media, launches apps, and handles reading and drafting Gmail, YouTube search, text entry, and page navigation by voice. Large 56px+ buttons and optional hover-to-click reduce precise mouse work.",
+
+    metrics: [
+      { value: "45+", label: "browser voice commands" },
+      { value: "144", label: "apps detected on a test laptop" },
+      { value: "99", label: "links per page selectable by voice" },
+      { value: "209/209", label: "automated checks passed, 35 of them end-to-end in Chrome" },
+    ],
+
+    languages: ["C#", "JavaScript"],
+
+    stack: [
+      "Windows App",
+      "Chrome Extension",
+      "Voice Control",
+      "Accessibility",
+      "End-to-End Testing",
+    ],
+  },
+
+  {
+    id: "02",
+    category: "SEARCH / MACHINE LEARNING",
+    title: "Hopscotch",
+    date: "DEC 2026",
+
+    description:
+      "An AI news search engine that finds articles by meaning across a collection of more than 105,000 stories.",
+
+    secondary:
+      "I built a C++ vector index for fast lookup and trained a 25.7M-parameter text model in NumPy. On test headlines, top-10 retrieval improved from 73.5% with BM25 keyword search to 79.5%.",
+
+    metrics: [
+      { value: "105,000+", label: "news articles indexed" },
+      { value: "~32x", label: "faster than exact search" },
+      { value: "96%", label: "recall kept by the C++ index" },
+      { value: "79.5%", label: "top-10 retrieval, up from 73.5% with BM25" },
+    ],
+
+    languages: ["Python", "C++"],
+
+    stack: [
+      "FastAPI",
+      "NumPy",
+      "Docker",
+      "Vector Search",
+      "Semantic Search",
+    ],
+  },
+
+  {
+    id: "03",
     category: "FULL-STACK SOFTWARE",
     title: "TaskFlow",
+    date: "OCT 2026",
+    gallery: taskflowGallery,
+    repo: taskflowRepo,
 
     description:
       "A full-stack project management application built to organize projects, manage tasks, and support team collaboration through a Kanban-style workflow.",
 
     secondary:
-      "Built with React, Node.js, Express, and MySQL, TaskFlow includes secure authentication, project workspaces, task assignment, drag-and-drop task management, comments, activity history, search, filtering, and sorting.",
+      "TaskFlow includes secure authentication, project workspaces, task assignment, drag-and-drop task management, comments, activity history, search, filtering, and sorting. I refine it through daily personal use.",
+
+    languages: ["JavaScript", "SQL", "HTML", "CSS"],
 
     stack: [
       "React",
-      "JavaScript",
       "Node.js",
       "Express",
       "MySQL",
@@ -194,35 +259,41 @@ const projects = [
       "bcrypt",
       "REST API",
       "dnd-kit",
-      "Git",
     ],
   },
 
   {
-    id: "02",
+    id: "04",
     category: "FULL-STACK",
     title: "Tiger Detailing Booking Platform",
+    date: "JUL 2026",
+    gallery: tigerGallery,
+    repo: tigerRepo,
 
     description:
-      "A full-stack appointment management platform built for Tiger Detailing Auto Services. Customers can book, view, edit, reschedule, and cancel detailing appointments directly from home.",
+      "A full-stack appointment platform built for Tiger Detailing Auto Services. Elderly clients can choose from three service tiers and book, reschedule, or cancel free car detailing from home.",
 
     secondary:
-      "The platform connects a React interface to an Express API and MySQL database, creating a complete persistent booking workflow.",
+      "The platform connects a React interface to an Express API and MySQL database, with booking validation and all four CRUD operations.",
+
+    languages: ["JavaScript", "SQL", "HTML", "CSS"],
 
     stack: [
       "React",
-      "JavaScript",
       "Node.js",
       "Express",
       "MySQL",
-      "Git",
+      "REST API",
     ],
   },
 
   {
-    id: "03",
+    id: "05",
     category: "EMBEDDED SYSTEMS",
     title: "Light Pollution Measuring Device",
+    date: "JAN 2026 — APR 2026",
+    gallery: lightGallery,
+    layout: "contain",
 
     description:
       "A group engineering project focused on designing and building a device capable of measuring nighttime light pollution and recording ambient-light data for analysis.",
@@ -236,39 +307,39 @@ const projects = [
     presentation:
       "Our team presented the completed product to a potential client who was interested in the device. We explained its functionality, engineering decisions, design process, and possible real-world applications.",
 
+    languages: ["C++ (Arduino)"],
+
     stack: [
-      "C++",
       "Arduino",
       "Circuit Design",
       "Schematics",
       "Sensors",
       "SD Card",
       "Embedded Systems",
-      "Engineering Design",
-    ],
-  },
-
-  {
-    id: "04",
-    category: "CAD / DESIGN",
-    title: "Engineering 1050 Ventilation Fan",
-
-    image: fanImage,
-
-    description:
-      "A functional ventilation-fan assembly designed and modelled using engineering CAD workflows.",
-
-    secondary:
-      "Modelled the blades, hub, housing, and structural supports while applying dimensional constraints, extrusions, and iterative design refinement.",
-
-    stack: [
-      "CAD",
-      "Onshape",
-      "3D Modelling",
-      "Engineering Design",
     ],
   },
 ];
+
+const cadProject = {
+  id: "06",
+  category: "CAD / DESIGN",
+  title: "Engineering 1050 Ventilation Fan",
+  date: "OCT 2025 — NOV 2025",
+  image: fanImage,
+
+  description:
+    "A functional ventilation-fan assembly designed and modelled using engineering CAD workflows.",
+
+  secondary:
+    "Modelled the blades, hub, housing, and structural supports while applying dimensional constraints, extrusions, and iterative design refinement.",
+
+  stack: [
+    "CAD",
+    "Onshape",
+    "3D Modelling",
+    "Engineering Design",
+  ],
+};
 
 const skillCategories = [
   {
@@ -295,9 +366,10 @@ const skillCategories = [
     skills: [
       "Node.js",
       "Express.js",
+      "FastAPI",
       "REST APIs",
       "MySQL",
-      "CRUD",
+      "PostgreSQL",
     ],
   },
 
@@ -309,9 +381,12 @@ const skillCategories = [
       "Using multiple programming languages to solve software and engineering problems.",
     skills: [
       "Java",
-      "C++",
-      "Python",
       "JavaScript",
+      "TypeScript",
+      "Python",
+      "SQL",
+      "C++",
+      "C#",
       "OOP",
     ],
   },
@@ -333,6 +408,21 @@ const skillCategories = [
 
   {
     number: "05",
+    title: "Testing",
+    subtitle: "QUALITY CHECKS",
+    description:
+      "Checking that software works, from single functions to complete browser flows and real users.",
+    skills: [
+      "Unit Testing",
+      "Integration Testing",
+      "End-to-End Testing",
+      "Usability Testing",
+      "Debugging",
+    ],
+  },
+
+  {
+    number: "06",
     title: "Developer Tools",
     subtitle: "BUILD WORKFLOW",
     description:
@@ -340,6 +430,7 @@ const skillCategories = [
     skills: [
       "Git",
       "GitHub",
+      "Docker",
       "VS Code",
       "MySQL Workbench",
       "Vite",
@@ -350,6 +441,99 @@ const skillCategories = [
 const experiences = [
   {
     id: "01",
+    date: "NOV 2026 — DEC 2026",
+    role: "Full-Stack Developer Intern",
+    organization: "Electra Projects (Riipen Level UP)",
+    type: "SOFTWARE",
+
+    description:
+      "Worked on the calling and social feed features for ONE, submitting 8 pull requests in two weeks. Built a call history API with missed-call counts, privacy settings, and cursor pagination that retrieves up to 100 calls in two database queries.",
+
+    impact:
+      "Wrote 90+ unit and integration tests for call permissions, ring timeouts, and feed ranking. Designed and built the Calls and Feed pages with better colour contrast and English and French screen-reader labels.",
+
+    languages: ["TypeScript", "SQL"],
+
+    tags: [
+      "PostgreSQL",
+      "Docker",
+      "API Design",
+      "Unit & Integration Testing",
+      "Accessibility",
+    ],
+  },
+
+  {
+    id: "02",
+    date: "JAN 2026 — APR 2026",
+    role: "Full-Stack Developer Intern",
+    organization: "MomentumMind Research",
+    type: "SOFTWARE",
+
+    description:
+      "Built REST API endpoints with Node.js and Express.js and integrated them into React applications. Refactored React components to reduce unnecessary processing and make the code easier to maintain.",
+
+    impact:
+      "Tested MySQL data storage and retrieval, traced API responses to resolve front-end and back-end bugs, and ran usability tests that simplified navigation and input flows.",
+
+    languages: ["JavaScript", "SQL"],
+
+    tags: [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MySQL",
+      "Usability Testing",
+    ],
+  },
+
+  {
+    id: "03",
+    date: "OCT 2025 — PRESENT",
+    role: "Full-Stack Web Developer",
+    organization: "All Time Greek Website Creation",
+    type: "SOFTWARE",
+
+    description:
+      "Build responsive websites, using object-oriented programming in Java alongside the core web languages: HTML, CSS, and JavaScript.",
+
+    impact:
+      "Manage source code and version history with Git and GitHub.",
+
+    languages: ["Java", "JavaScript", "HTML", "CSS"],
+
+    tags: [
+      "Object-Oriented Programming",
+      "Responsive Design",
+      "Git",
+      "GitHub",
+    ],
+  },
+
+  {
+    id: "04",
+    date: "JUN 2025 — SEP 2026",
+    role: "Web Designer & Publisher",
+    organization: "NWAC",
+    type: "SOFTWARE",
+
+    description:
+      "Developed responsive web components with a peer developer, improving usability across desktop and mobile layouts.",
+
+    impact:
+      "Organized pages based on stakeholder feedback and troubleshot presentation issues before publishing.",
+
+    languages: ["HTML", "CSS", "JavaScript"],
+
+    tags: [
+      "Responsive Design",
+      "Web Publishing",
+      "Stakeholder Feedback",
+    ],
+  },
+
+  {
+    id: "05",
     date: "APR 2026 — JUL 2026",
     role: "Founder & Owner",
     organization: "Tiger Detailing Auto Services",
@@ -370,28 +554,7 @@ const experiences = [
   },
 
   {
-    id: "02",
-    date: "OCT 2025 — PRESENT",
-    role: "Website Creator / Full-Stack Developer",
-    organization: "Independent",
-    type: "SOFTWARE",
-
-    description:
-      "Design and develop web experiences for organizations and small businesses using responsive frontend technologies and backend application logic.",
-
-    impact:
-      "Manage source code through Git and GitHub while translating requirements into usable digital products and deployable website structures.",
-
-    tags: [
-      "Full-Stack",
-      "React",
-      "JavaScript",
-      "GitHub",
-    ],
-  },
-
-  {
-    id: "03",
+    id: "06",
     date: "2022 — 2025",
     role: "Competitive Member",
     organization: "Ontario DECA",
@@ -412,7 +575,7 @@ const experiences = [
   },
 
   {
-    id: "04",
+    id: "07",
     date: "MAR 2026",
     role: "Case Competition Participant",
     organization: "1299E / 1220 Ivey Case Competition",
@@ -450,15 +613,6 @@ function App() {
 
   const [mobileMenuOpen, setMobileMenuOpen] =
     useState(false);
-
-  const [activeTaskflowImage, setActiveTaskflowImage] =
-    useState(0);
-
-  const [activeTigerImage, setActiveTigerImage] =
-    useState(0);
-
-  const [activeLightImage, setActiveLightImage] =
-    useState(0);
 
   /* FULL-SCREEN GALLERY */
   const [lightboxGallery, setLightboxGallery] =
@@ -909,21 +1063,6 @@ function App() {
       activeExperience
     ];
 
-  const selectedTaskflowImage =
-    taskflowGallery[
-      activeTaskflowImage
-    ];
-
-  const selectedTigerImage =
-    tigerGallery[
-      activeTigerImage
-    ];
-
-  const selectedLightImage =
-    lightGallery[
-      activeLightImage
-    ];
-
   const currentLightboxImage =
     lightboxGallery[
       lightboxIndex
@@ -1357,6 +1496,8 @@ function App() {
                 "Express",
                 "MySQL",
                 "Java",
+                "TypeScript",
+                "Python",
                 "C++",
                 "Git",
                 "Arduino",
@@ -1494,7 +1635,7 @@ function App() {
 
             <div className="stats-grid">
               {[
-                ["01", "4+", "Projects Built"],
+                ["01", "6", "Projects Built"],
                 ["02", "Full-Stack", "+ Engineering"],
                 ["03", "Hands-On", "Builder"],
                 ["04", "Always", "Learning"],
@@ -1689,6 +1830,13 @@ function App() {
                 </p>
               </div>
 
+              {selectedExperience.languages && (
+                <p className="language-line">
+                <span>LANGUAGES //</span>
+                {selectedExperience.languages.join(", ")}
+              </p>
+            )}
+
               <div className="experience-tags">
                 {selectedExperience.tags.map(
                   (tag) => (
@@ -1822,496 +1970,15 @@ function App() {
             </p>
           </div>
 
-          {/* TASKFLOW */}
-          <div
-            className="featured-project interactive-card reveal"
-            onMouseMove={
-              handleCardMove
-            }
-            onMouseLeave={
-              resetCard
-            }
-          >
-            <div className="featured-project-media">
-              <div className="featured-image-wrapper">
-                <img
-                  key={
-                    selectedTaskflowImage.id
-                  }
-                  src={
-                    selectedTaskflowImage.image
-                  }
-                  alt={`TaskFlow ${selectedTaskflowImage.label}`}
-                  className="featured-project-image"
-                  onClick={() =>
-                    openGallery(
-                      taskflowGallery,
-                      activeTaskflowImage,
-                      "TaskFlow"
-                    )
-                  }
-                  style={{
-                    cursor:
-                      "zoom-in",
-                  }}
-                />
-
-                <div className="image-status">
-                  <span></span>
-
-                  {
-                    selectedTaskflowImage.label
-                  }
-                </div>
-              </div>
-
-              <div className="project-gallery taskflow-gallery">
-                {taskflowGallery.map(
-                  (item, index) => (
-                    <button
-                      type="button"
-                      key={item.id}
-                      className={`gallery-thumbnail ${
-                        activeTaskflowImage ===
-                        index
-                          ? "active"
-                          : ""
-                      }`}
-                      onClick={() => {
-                        setActiveTaskflowImage(
-                          index
-                        );
-
-                        openGallery(
-                          taskflowGallery,
-                          index,
-                          "TaskFlow"
-                        );
-                      }}
-                    >
-                      <img
-                        src={
-                          item.image
-                        }
-                        alt={
-                          item.label
-                        }
-                        style={{
-                          cursor:
-                            "zoom-in",
-                        }}
-                      />
-
-                      <span>
-                        {
-                          item.label
-                        }
-                      </span>
-                    </button>
-                  )
-                )}
-              </div>
-            </div>
-
-            <div className="featured-info">
-              <div className="project-topline">
-                <span className="project-number">
-                  {
-                    projects[0].id
-                  }
-                </span>
-
-                <span className="project-category">
-                  {
-                    projects[0]
-                      .category
-                  }
-                </span>
-              </div>
-
-              <h3>
-                {
-                  projects[0].title
-                }
-              </h3>
-
-              <p className="project-description">
-                {
-                  projects[0]
-                    .description
-                }
-              </p>
-
-              <p className="project-secondary">
-                {
-                  projects[0]
-                    .secondary
-                }
-              </p>
-
-              <div className="project-stack">
-                {projects[0].stack.map(
-                  (tech) => (
-                    <span
-                      key={tech}
-                    >
-                      {tech}
-                    </span>
-                  )
-                )}
-              </div>
-
-              <div className="project-actions">
-                <a
-                  href={taskflowRepo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-link primary-project-link"
-                >
-                  View Repository →
-                </a>
-
-                <a
-                  href={taskflowRepo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-link"
-                >
-                  GitHub ↗
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* TIGER DETAILING */}
-          <div
-            className="featured-project interactive-card reveal"
-            onMouseMove={
-              handleCardMove
-            }
-            onMouseLeave={
-              resetCard
-            }
-          >
-            <div className="featured-project-media">
-              <div className="featured-image-wrapper">
-                <img
-                  key={
-                    selectedTigerImage.id
-                  }
-                  src={
-                    selectedTigerImage.image
-                  }
-                  alt={`Tiger Detailing ${selectedTigerImage.label}`}
-                  className="featured-project-image"
-                  onClick={() =>
-                    openGallery(
-                      tigerGallery,
-                      activeTigerImage,
-                      "Tiger Detailing"
-                    )
-                  }
-                  style={{
-                    cursor:
-                      "zoom-in",
-                  }}
-                />
-
-                <div className="image-status">
-                  <span></span>
-
-                  {
-                    selectedTigerImage.label
-                  }
-                </div>
-              </div>
-
-              <div className="project-gallery tiger-gallery">
-                {tigerGallery.map(
-                  (item, index) => (
-                    <button
-                      type="button"
-                      key={item.id}
-                      className={`gallery-thumbnail ${
-                        activeTigerImage ===
-                        index
-                          ? "active"
-                          : ""
-                      }`}
-                      onClick={() => {
-                        setActiveTigerImage(
-                          index
-                        );
-
-                        openGallery(
-                          tigerGallery,
-                          index,
-                          "Tiger Detailing"
-                        );
-                      }}
-                    >
-                      <img
-                        src={
-                          item.image
-                        }
-                        alt={
-                          item.label
-                        }
-                        style={{
-                          cursor:
-                            "zoom-in",
-                        }}
-                      />
-
-                      <span>
-                        {
-                          item.label
-                        }
-                      </span>
-                    </button>
-                  )
-                )}
-              </div>
-            </div>
-
-            <div className="featured-info">
-              <div className="project-topline">
-                <span className="project-number">
-                  {
-                    projects[1].id
-                  }
-                </span>
-
-                <span className="project-category">
-                  {
-                    projects[1]
-                      .category
-                  }
-                </span>
-              </div>
-
-              <h3>
-                {
-                  projects[1].title
-                }
-              </h3>
-
-              <p className="project-description">
-                {
-                  projects[1]
-                    .description
-                }
-              </p>
-
-              <p className="project-secondary">
-                {
-                  projects[1]
-                    .secondary
-                }
-              </p>
-
-              <div className="project-stack">
-                {projects[1].stack.map(
-                  (tech) => (
-                    <span
-                      key={tech}
-                    >
-                      {tech}
-                    </span>
-                  )
-                )}
-              </div>
-
-              <div className="project-actions">
-                <a
-                  href={tigerRepo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-link primary-project-link"
-                >
-                  View Repository →
-                </a>
-
-                <a
-                  href={tigerRepo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-link"
-                >
-                  GitHub ↗
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* LIGHT POLLUTION */}
-          <div
-            className="featured-project light-project interactive-card reveal"
-            onMouseMove={
-              handleCardMove
-            }
-            onMouseLeave={
-              resetCard
-            }
-          >
-            <div className="featured-project-media">
-              <div className="featured-image-wrapper light-image-wrapper">
-                <img
-                  key={
-                    selectedLightImage.id
-                  }
-                  src={
-                    selectedLightImage.image
-                  }
-                  alt={`Light Pollution Project ${selectedLightImage.label}`}
-                  className="featured-project-image light-project-image"
-                  onClick={() =>
-                    openGallery(
-                      lightGallery,
-                      activeLightImage,
-                      "Light Pollution"
-                    )
-                  }
-                  style={{
-                    cursor:
-                      "zoom-in",
-                  }}
-                />
-
-                <div className="image-status">
-                  <span></span>
-
-                  {
-                    selectedLightImage.label
-                  }
-                </div>
-              </div>
-
-              <div className="project-gallery light-gallery">
-                {lightGallery.map(
-                  (item, index) => (
-                    <button
-                      type="button"
-                      key={item.id}
-                      className={`gallery-thumbnail ${
-                        activeLightImage ===
-                        index
-                          ? "active"
-                          : ""
-                      }`}
-                      onClick={() => {
-                        setActiveLightImage(
-                          index
-                        );
-
-                        openGallery(
-                          lightGallery,
-                          index,
-                          "Light Pollution"
-                        );
-                      }}
-                    >
-                      <img
-                        src={
-                          item.image
-                        }
-                        alt={
-                          item.label
-                        }
-                        style={{
-                          cursor:
-                            "zoom-in",
-                        }}
-                      />
-
-                      <span>
-                        {
-                          item.label
-                        }
-                      </span>
-                    </button>
-                  )
-                )}
-              </div>
-            </div>
-
-            <div className="featured-info">
-              <div className="project-topline">
-                <span className="project-number">
-                  {
-                    projects[2].id
-                  }
-                </span>
-
-                <span className="project-category">
-                  {
-                    projects[2]
-                      .category
-                  }
-                </span>
-              </div>
-
-              <h3>
-                {
-                  projects[2].title
-                }
-              </h3>
-
-              <p className="project-description">
-                {
-                  projects[2]
-                    .description
-                }
-              </p>
-
-              <p className="project-secondary">
-                {
-                  projects[2]
-                    .secondary
-                }
-              </p>
-
-              <div className="project-contribution">
-                <span>
-                  MY CONTRIBUTION //
-                </span>
-
-                <p>
-                  {
-                    projects[2]
-                      .contribution
-                  }
-                </p>
-              </div>
-
-              <div className="client-presentation-box">
-                <div className="client-presentation-top">
-                  <span className="client-dot"></span>
-
-                  CLIENT PRESENTATION
-                </div>
-
-                <p>
-                  {
-                    projects[2]
-                      .presentation
-                  }
-                </p>
-              </div>
-
-              <div className="project-stack">
-                {projects[2].stack.map(
-                  (tech) => (
-                    <span
-                      key={tech}
-                    >
-                      {tech}
-                    </span>
-                  )
-                )}
-              </div>
-            </div>
-          </div>
+          {projects.map((project) => (
+            <FeaturedProject
+              key={project.id}
+              project={project}
+              onOpenGallery={openGallery}
+              onCardMove={handleCardMove}
+              onCardLeave={resetCard}
+            />
+          ))}
 
           {/* CAD FAN */}
           <div className="project-grid single-project-grid">
@@ -2327,13 +1994,13 @@ function App() {
               <div className="project-card-top">
                 <span className="project-number">
                   {
-                    projects[3].id
+                    cadProject.id
                   }
                 </span>
 
                 <span className="project-category">
                   {
-                    projects[3]
+                    cadProject
                       .category
                   }
                 </span>
@@ -2342,7 +2009,7 @@ function App() {
               <div className="project-card-visual real-project-visual">
                 <img
                   src={
-                    projects[3].image
+                    cadProject.image
                   }
                   alt="Engineering 1050 Ventilation Fan CAD model"
                   className="project-real-image"
@@ -2368,26 +2035,26 @@ function App() {
 
               <h3>
                 {
-                  projects[3].title
+                  cadProject.title
                 }
               </h3>
 
               <p className="project-description">
                 {
-                  projects[3]
+                  cadProject
                     .description
                 }
               </p>
 
               <p className="project-secondary">
                 {
-                  projects[3]
+                  cadProject
                     .secondary
                 }
               </p>
 
               <div className="project-stack">
-                {projects[3].stack.map(
+                {cadProject.stack.map(
                   (tech) => (
                     <span
                       key={tech}

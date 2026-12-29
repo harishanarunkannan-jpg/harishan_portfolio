@@ -1,16 +1,29 @@
-# React + Vite
+# Harishan Arunkannan | Software Engineering Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My portfolio site, live at [harishan-portfolio.vercel.app](https://harishan-portfolio.vercel.app).
 
-Currently, two official plugins are available:
+Built with React, JavaScript, CSS and Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Projects featured
 
-## React Compiler
+| Project | What it is | Languages |
+| --- | --- | --- |
+| Nova | Voice-first Windows app and Chrome extension for people with limited dexterity | C#, JavaScript |
+| Hopscotch | AI news search engine covering 105,000+ articles | Python, C++ |
+| [TaskFlow](https://github.com/harishanarunkannan-jpg/taskflow) | Full-stack project management app | JavaScript, SQL, HTML, CSS |
+| [Tiger Detailing](https://github.com/harishanarunkannan-jpg/tiger-detailing-booking-platform) | Car detailing booking platform | JavaScript, SQL, HTML, CSS |
+| Light Pollution Measuring Device | Arduino device that logs ambient light | C++ |
+| Ventilation Fan | CAD assembly modelled in Onshape | None (CAD) |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it locally
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Where to edit
+
+- Projects, experience and skills: the lists near the top of `src/App.jsx`
+- Project card layout: `src/FeaturedProject.jsx`
+- Resume: replace `public/resume.pdf`
