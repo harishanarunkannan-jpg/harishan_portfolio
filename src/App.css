@@ -1439,6 +1439,21 @@ footer > p:not(.label) {
   }
 }
 
+@media (max-width: 370px) {
+  .bar nav a {
+    padding-inline: 2px;
+    font-size: 0.72rem;
+  }
+
+  .bar .bar-name {
+    letter-spacing: 0.1em;
+  }
+
+  .core-count {
+    font-size: 0.8rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
