@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "pybind11>=2.12"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hopscotch"
+version = "1.0.0"
+description = "Semantic news search with a C++ vector index and a text model trained in NumPy"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "httpx>=0.27"]
+
+[tool.setuptools]
+packages = ["hopscotch"]
+
+[tool.setuptools.package-data]
+hopscotch = ["static/*", "static/fonts/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
