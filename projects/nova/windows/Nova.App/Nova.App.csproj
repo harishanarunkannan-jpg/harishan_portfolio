@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>Nova</AssemblyName>
+    <RootNamespace>Nova.App</RootNamespace>
+    <ApplicationIcon>nova.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NAudio.WinMM" Version="2.2.1" />
+    <PackageReference Include="System.Speech" Version="10.0.0" />
+    <ProjectReference Include="../Nova.Core/Nova.Core.csproj" />
+    <Resource Include="nova.ico" />
+    <Resource Include="../../extension/fonts/*.ttf" Link="Fonts/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

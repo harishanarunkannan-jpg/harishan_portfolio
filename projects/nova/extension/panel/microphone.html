@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turn on the microphone for Nova</title>
+  <link rel="stylesheet" href="panel.css">
+  <style>main { max-width: 34rem; margin: 8vh auto; } button { width: 100%; min-height: 96px; margin: 1.4rem 0; background: var(--action); color: var(--on-action); font-size: 1.3rem; }</style>
+</head>
+<body>
+  <main>
+    <h1>Let Nova hear you</h1>
+    <p>Press the button below. Chrome will ask about the microphone. Choose “Allow”.</p>
+    <button type="button" id="allow">Turn on the microphone</button>
+    <p id="result" role="status"></p>
+  </main>
+  <script type="module" src="microphone.js"></script>
+</body>
+</html>

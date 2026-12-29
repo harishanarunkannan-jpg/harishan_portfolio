@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Nova voice assistant",
+  "description": "Use the web by voice, with big buttons, numbered links and hover-to-click.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "tabs", "scripting", "storage", "sessions"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "action": { "default_title": "Open Nova" },
+  "side_panel": { "default_path": "panel/panel.html" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "Open Nova"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/gmail.js", "src/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<Window x:Class="Nova.App.ListeningBadge" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nova is listening" WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False" Topmost="True" Focusable="False"
+        SizeToContent="WidthAndHeight" Background="{DynamicResource Live}" FontFamily="{StaticResource Face}">
+  <Border BorderBrush="{DynamicResource OnLive}" BorderThickness="4" Padding="34,20">
+    <TextBlock Text="I am listening" FontWeight="Bold" Foreground="{DynamicResource OnLive}" />
+  </Border>
+</Window>
