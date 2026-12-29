@@ -9,7 +9,7 @@ Built with React, JavaScript, CSS and Vite.
 | Project | What it is | Languages |
 | --- | --- | --- |
 | [Nova](projects/nova) | Voice assistant for people with limited dexterity: a Windows app and Chrome extension | C#, JavaScript, HTML, CSS |
-| Hopscotch | AI news search engine covering 105,000+ articles | Python, C++ |
+| [Hopscotch](projects/hopscotch) | News search engine covering 122,220 articles, by meaning and keywords | Python, C++, JavaScript, HTML, CSS |
 | [LogKV](projects/logkv) | Crash-safe key-value store with a command-line program | C |
 | [TaskFlow](https://github.com/harishanarunkannan-jpg/taskflow) | Full-stack project management app | JavaScript, SQL, HTML, CSS |
 | [Tiger Detailing](https://github.com/harishanarunkannan-jpg/tiger-detailing-booking-platform) | Car detailing booking platform | JavaScript, SQL, HTML, CSS |

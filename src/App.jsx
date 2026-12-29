@@ -10,6 +10,12 @@ import novaDictation from "../projects/nova/screenshots/windows-dictation.png";
 import novaHelp from "../projects/nova/screenshots/windows-help.png";
 import novaContrast from "../projects/nova/screenshots/windows-high-contrast.png";
 
+/* HOPSCOTCH IMAGES */
+import hopscotchSearch from "../projects/hopscotch/docs/screenshots/search.png";
+import hopscotchCompare from "../projects/hopscotch/docs/screenshots/compare.png";
+import hopscotchStart from "../projects/hopscotch/docs/screenshots/start.png";
+import hopscotchPhone from "../projects/hopscotch/docs/screenshots/search-phone.png";
+
 /* TIGER DETAILING IMAGES */
 import tigerHome from "./assets/projects/tiger_home.png";
 import tigerAppointment from "./assets/projects/appointment.png";
@@ -53,6 +59,9 @@ const tigerRepo =
 
 const novaRepo =
   "https://github.com/harishanarunkannan-jpg/harishan_portfolio/tree/main/projects/nova";
+
+const hopscotchRepo =
+  "https://github.com/harishanarunkannan-jpg/harishan_portfolio/tree/main/projects/hopscotch";
 
 const logkvRepo =
   "https://github.com/harishanarunkannan-jpg/harishan_portfolio/tree/main/projects/logkv";
@@ -105,6 +114,29 @@ const novaGallery = [
     id: "contrast",
     label: "HIGH CONTRAST",
     image: novaContrast,
+  },
+];
+
+const hopscotchGallery = [
+  {
+    id: "search",
+    label: "SEARCH",
+    image: hopscotchSearch,
+  },
+  {
+    id: "compare",
+    label: "COMPARE",
+    image: hopscotchCompare,
+  },
+  {
+    id: "start",
+    label: "START",
+    image: hopscotchStart,
+  },
+  {
+    id: "phone",
+    label: "PHONE",
+    image: hopscotchPhone,
   },
 ];
 
@@ -262,21 +294,26 @@ const projects = [
     category: "SEARCH / MACHINE LEARNING",
     title: "Hopscotch",
     date: "DEC 2026",
+    gallery: hopscotchGallery,
+    layout: "contain",
+    galleryNote:
+      "Uses the AG News dataset, for non-commercial use.",
+    repo: hopscotchRepo,
 
     description:
-      "An AI news search engine that finds articles by meaning across a collection of more than 105,000 stories.",
+      "A news search engine that finds articles by meaning, by keywords, or both together.",
 
     secondary:
-      "A C++ vector index handles fast lookup, backed by a 25.7M-parameter text model trained in NumPy. On test headlines, top-10 retrieval improved from 73.5% with BM25 keyword search to 79.5%.",
+      "The vector index is written from scratch in C++, and the 23.4M-parameter text model is trained in NumPy with no machine learning library. A FastAPI service and web page sit on top, with a Docker setup to run it all.",
 
     metrics: [
-      { value: "105,000+", label: "news articles indexed" },
-      { value: "~32x", label: "faster than exact search" },
-      { value: "96%", label: "recall kept by the C++ index" },
-      { value: "79.5%", label: "top-10 retrieval, up from 73.5% with BM25" },
+      { value: "122,220", label: "news articles searchable" },
+      { value: "31x", label: "faster than exact search, with 97.8% recall" },
+      { value: "60.5%", label: "of test headlines found their article in the top 10, up from 55.0% with keyword search" },
+      { value: "37/37", label: "automated tests passed" },
     ],
 
-    languages: ["Python", "C++"],
+    languages: ["Python", "C++", "JavaScript", "HTML", "CSS"],
 
     stack: [
       "FastAPI",
