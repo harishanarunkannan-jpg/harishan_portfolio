@@ -8,7 +8,7 @@ Built with React, JavaScript, CSS and Vite.
 
 | Project | What it is | Languages |
 | --- | --- | --- |
-| Nova | Voice-first Windows app and Chrome extension for people with limited dexterity | C#, JavaScript |
+| [Nova](projects/nova) | Voice assistant for people with limited dexterity: a Windows app and Chrome extension | C#, JavaScript, HTML, CSS |
 | Hopscotch | AI news search engine covering 105,000+ articles | Python, C++ |
 | [LogKV](projects/logkv) | Crash-safe key-value store with a command-line program | C |
 | [TaskFlow](https://github.com/harishanarunkannan-jpg/taskflow) | Full-stack project management app | JavaScript, SQL, HTML, CSS |

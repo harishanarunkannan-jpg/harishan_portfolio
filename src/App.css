@@ -1609,7 +1609,7 @@ button {
   font-size: 0.62rem;
 }
 
-/* PROJECT RESULTS (projects without screenshots) */
+/* PROJECT RESULTS */
 
 .project-metrics {
   height: 100%;
@@ -1662,6 +1662,37 @@ button {
   font-size: 0.9rem;
 
   line-height: 1.5;
+}
+
+.project-metrics.compact {
+  height: auto;
+
+  margin-top: 12px;
+}
+
+.project-metrics.compact > div {
+  padding: 16px;
+
+  justify-content: flex-end;
+
+  gap: 8px;
+}
+
+.project-metrics.compact dd {
+  font-size: 1.5rem;
+}
+
+.project-metrics.compact dt {
+  font-size: 0.8rem;
+}
+
+.gallery-note {
+  margin:
+    12px 0 0;
+
+  color: #8ea0b8;
+
+  font-size: 0.8rem;
 }
 
 /* SKILLS */

@@ -61,10 +61,10 @@ function ProjectGallery({ project, onOpenGallery }) {
   );
 }
 
-/* Media slot for projects without screenshots: measured results. */
-function ProjectMetrics({ metrics }) {
+/* Measured results: fills the media slot, or sits compactly under a gallery. */
+function ProjectMetrics({ metrics, compact }) {
   return (
-    <dl className="project-metrics">
+    <dl className={`project-metrics ${compact ? "compact" : ""}`}>
       {metrics.map((metric) => (
         <div key={metric.label}>
           <dt>{metric.label}</dt>
@@ -88,13 +88,22 @@ function FeaturedProject({
       onMouseLeave={onCardLeave}
     >
       <div className="featured-project-media">
-        {project.gallery ? (
+        {project.gallery && (
           <ProjectGallery
             project={project}
             onOpenGallery={onOpenGallery}
           />
-        ) : (
-          <ProjectMetrics metrics={project.metrics} />
+        )}
+
+        {project.galleryNote && (
+          <p className="gallery-note">{project.galleryNote}</p>
+        )}
+
+        {project.metrics && (
+          <ProjectMetrics
+            metrics={project.metrics}
+            compact={Boolean(project.gallery)}
+          />
         )}
       </div>
 

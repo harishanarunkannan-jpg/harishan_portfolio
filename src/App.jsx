@@ -2,6 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import FeaturedProject from "./FeaturedProject";
 import "./App.css";
 
+/* NOVA IMAGES */
+import novaNumbers from "../projects/nova/screenshots/chrome-numbers.png";
+import novaListen from "../projects/nova/screenshots/windows-listen.png";
+import novaWake from "../projects/nova/screenshots/windows-wake-word-while-minimized.png";
+import novaDictation from "../projects/nova/screenshots/windows-dictation.png";
+import novaHelp from "../projects/nova/screenshots/windows-help.png";
+import novaContrast from "../projects/nova/screenshots/windows-high-contrast.png";
+
 /* TIGER DETAILING IMAGES */
 import tigerHome from "./assets/projects/tiger_home.png";
 import tigerAppointment from "./assets/projects/appointment.png";
@@ -43,6 +51,9 @@ const emailAddress =
 const tigerRepo =
   "https://github.com/harishanarunkannan-jpg/tiger-detailing-booking-platform";
 
+const novaRepo =
+  "https://github.com/harishanarunkannan-jpg/harishan_portfolio/tree/main/projects/nova";
+
 const logkvRepo =
   "https://github.com/harishanarunkannan-jpg/harishan_portfolio/tree/main/projects/logkv";
 
@@ -62,6 +73,39 @@ const navItems = [
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },
+];
+
+const novaGallery = [
+  {
+    id: "numbers",
+    label: "LINK NUMBERS",
+    image: novaNumbers,
+  },
+  {
+    id: "listen",
+    label: "LISTENING",
+    image: novaListen,
+  },
+  {
+    id: "wake",
+    label: "WAKE WORD",
+    image: novaWake,
+  },
+  {
+    id: "dictation",
+    label: "DICTATION",
+    image: novaDictation,
+  },
+  {
+    id: "help",
+    label: "COMMANDS",
+    image: novaHelp,
+  },
+  {
+    id: "contrast",
+    label: "HIGH CONTRAST",
+    image: novaContrast,
+  },
 ];
 
 const taskflowGallery = [
@@ -182,26 +226,31 @@ const projects = [
     category: "ACCESSIBILITY / AI",
     title: "Nova",
     date: "DEC 2026",
+    gallery: novaGallery,
+    layout: "contain",
+    galleryNote:
+      "Windows app shown running under Wine on Linux. Not yet tested on a Windows PC.",
+    repo: novaRepo,
 
     description:
-      "A voice-first Windows app and Chrome extension designed for seniors and people with arthritis or limited dexterity.",
+      "A voice assistant for people who find a mouse and keyboard hard to use, such as seniors and people with arthritis. It is a Windows app and a Chrome extension.",
 
     secondary:
-      "Nova wakes on a spoken word even while minimized, controls media, launches apps, and handles reading and drafting Gmail, YouTube search, text entry, and page navigation by voice. Large 56px+ buttons and optional hover-to-click reduce precise mouse work.",
+      "The Windows app wakes to \"Hey Nova\" while minimized and recognises speech offline. The extension numbers the links on a page, reads pages aloud, takes dictation, controls video, and drafts Gmail. Hover-to-click and buttons at least 60px tall reduce precise mouse work.",
 
     metrics: [
-      { value: "45+", label: "browser voice commands" },
-      { value: "144", label: "apps detected on a test laptop" },
+      { value: "103", label: "voice commands: 41 in Windows, 62 in Chrome" },
+      { value: "245/245", label: "automated tests passed, 27 of them in real Chrome" },
+      { value: "86/100", label: "spoken requests done correctly in quiet audio, using computer-made voices" },
       { value: "99", label: "links per page selectable by voice" },
-      { value: "209/209", label: "automated checks passed, 35 of them end-to-end in Chrome" },
     ],
 
-    languages: ["C#", "JavaScript"],
+    languages: ["C#", "JavaScript", "HTML", "CSS"],
 
     stack: [
-      "Windows App",
+      ".NET / WPF",
       "Chrome Extension",
-      "Voice Control",
+      "Speech Recognition",
       "Accessibility",
       "End-to-End Testing",
       "AI-Assisted Development",
