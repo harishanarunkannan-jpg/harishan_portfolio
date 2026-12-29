@@ -177,10 +177,6 @@ function App() {
                 <dd>Expected</dd>
               </div>
               <div className="panel">
-                <dt>Engineering GPA</dt>
-                <dd>2.7</dd>
-              </div>
-              <div className="panel">
                 <dt>Based in</dt>
                 <dd>Brampton</dd>
                 <dd>Ontario</dd>

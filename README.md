@@ -27,4 +27,4 @@ npm run dev
 
 - All text, jobs, projects and skills: `src/data.js`
 - Colours and layout: `src/App.css`
-- Resume: replace `public/resume.pdf`
+- Resume: replace `public/resume.pdf` (this copy leaves out the university GPA)

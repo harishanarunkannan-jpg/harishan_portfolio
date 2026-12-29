@@ -305,6 +305,11 @@ img {
   border-color: var(--green);
 }
 
+/* The corners of the spinning rings can poke past a narrow screen. */
+main {
+  overflow-x: clip;
+}
+
 /* Hero */
 
 .hero {
@@ -596,12 +601,16 @@ dt {
 
 .about dl {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
 
 .about .panel {
   padding: 22px;
+}
+
+.about .panel:first-child {
+  grid-column: 1 / -1;
 }
 
 .about dd {
