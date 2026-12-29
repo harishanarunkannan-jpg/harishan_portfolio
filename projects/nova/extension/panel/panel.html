@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <h1>Nova</h1>
+    <nav aria-label="Nova sections">
+      <button type="button" data-view="home" aria-pressed="true">Home</button>
+      <button type="button" data-view="help" aria-pressed="false">Commands</button>
+      <button type="button" data-view="settings" aria-pressed="false">Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <button type="button" id="mic" aria-pressed="false">
+        <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><rect x="17" y="5" width="14" height="24" rx="7" fill="currentColor"/><path d="M10 23a14 14 0 0 0 28 0M24 37v7M16 44h16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+        <span id="micLabel">Press to talk</span>
+      </button>
+
+      <div id="talk" role="status" aria-live="polite">
+        <p id="heard" hidden></p>
+        <p id="answer">Press the big button, then say “show numbers”.</p>
+        <button type="button" id="suggestion" hidden></button>
+      </div>
+
+      <form id="typed">
+        <label for="command">Or type what you want</label>
+        <div class="row">
+          <input id="command" autocomplete="off" placeholder="scroll down">
+          <button type="submit">Go</button>
+        </div>
+      </form>
+
+      <div id="quick" role="group" aria-label="One-press commands">
+        <button type="button" data-say="show numbers">Show numbers</button>
+        <button type="button" data-say="read this page">Read page</button>
+        <button type="button" data-say="scroll up">Scroll up</button>
+        <button type="button" data-say="scroll down">Scroll down</button>
+        <button type="button" data-say="go back">Go back</button>
+        <button type="button" data-say="stop reading">Stop reading</button>
+        <button type="button" data-say="make it bigger">Bigger</button>
+        <button type="button" data-say="open my email">My email</button>
+      </div>
+    </section>
+
+    <section id="help" hidden>
+      <h2>Things you can say</h2>
+      <p>Press any of these to try it.</p>
+      <div id="commands"></div>
+    </section>
+
+    <section id="settings" hidden>
+      <h2>Settings</h2>
+      <label class="switch"><input type="checkbox" data-setting="requireWake"><span>Only act when I say “Nova” first</span></label>
+      <label class="switch"><input type="checkbox" data-setting="hoverClick"><span>Click by resting the pointer on something</span></label>
+      <label class="slide"><span>Rest for <output data-for="hoverMs"></output> seconds</span><input type="range" data-setting="hoverMs" min="600" max="3000" step="200"></label>
+      <label class="switch"><input type="checkbox" data-setting="speak"><span>Say answers out loud</span></label>
+      <label class="slide"><span>Talking speed <output data-for="rate"></output></span><input type="range" data-setting="rate" min="0.6" max="1.6" step="0.1"></label>
+      <label class="slide"><span>Text size <output data-for="textSize"></output></span><input type="range" data-setting="textSize" min="18" max="28" step="2"></label>
+      <label class="switch"><input type="checkbox" data-setting="highContrast"><span>High contrast colours</span></label>
+      <p class="note">While the microphone is on, Chrome sends what it hears to Google to turn it into words. Nova itself keeps no recordings and sends nothing anywhere else.</p>
+    </section>
+  </main>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

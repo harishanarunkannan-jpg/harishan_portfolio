@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>TEST INBOX (not Gmail)</title><style>body{font:16px system-ui;margin:20px}.note{background:#eee;padding:8px}tr{cursor:pointer}td{padding:10px;border-bottom:1px solid #ccc}.zE{font-weight:700}[contenteditable]{border:1px solid #888;min-height:80px;padding:8px}</style></head><body>
+<p class="note">Stand-in test page. It copies the element names Nova looks for in Gmail; it is not Gmail and holds no real mail.</p>
+<table id="list"><tr class="zA zE"><td class="yW"><span email="ana@example.com">Ana Test</span></td><td><span class="bog">Lunch on Friday</span><span class="y2"> - Soup or salad?</span></td></tr>
+<tr class="zA"><td class="yW"><span email="ben@example.com">Ben Test</span></td><td><span class="bog">Garden photos</span><span class="y2"> - Tomatoes at last</span></td></tr></table><div id="mail"></div>
+<script>document.querySelectorAll('.zA').forEach((row)=>row.addEventListener('click',()=>{const s=row.querySelector('.bog').textContent,f=row.querySelector('[email]').textContent;list.hidden=true;
+mail.innerHTML=`<h2 class="hP">${s}</h2><span class="gD">${f}</span><div class="a3s">Hello, this is the message about ${s.toLowerCase()}.</div><div role="button" aria-label="Reply" tabindex="0">Reply</div>`;
+mail.querySelector('[role=button]').onclick=()=>setTimeout(()=>mail.insertAdjacentHTML('beforeend','<div contenteditable="true" role="textbox" aria-label="Message Body"></div><button id="send" onclick="document.title=\'SENT\'">Send</button>'),250)}));</script></body></html>
