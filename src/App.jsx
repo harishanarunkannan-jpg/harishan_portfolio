@@ -531,10 +531,10 @@ const experiences = [
     type: "SOFTWARE",
 
     description:
-      "Build the website for All Time Greek, a restaurant, including services for booking meals. It uses object-oriented programming in Java alongside the core web languages: HTML, CSS, and JavaScript.",
+      "Build the website for All Time Greek, a restaurant, with object-oriented Java on the back end and a responsive HTML, CSS, and JavaScript front end.",
 
     impact:
-      "Manage source code and version history with Git and GitHub.",
+      "Developed customer services including online meal booking, and manage source code and version history with Git and GitHub.",
 
     languages: ["Java", "JavaScript", "HTML", "CSS"],
     software: ["Git", "GitHub"],
@@ -556,7 +556,7 @@ const experiences = [
       "Developed responsive web components with a peer developer, improving usability across desktop and mobile layouts.",
 
     impact:
-      "Organized pages based on stakeholder feedback and troubleshot presentation issues before publishing.",
+      "Turned stakeholder feedback into organized page structures and maintainable publishing workflows, and troubleshot layout and display issues before publishing content.",
 
     languages: ["HTML", "CSS", "JavaScript"],
     software: ["Node.js"],
@@ -570,6 +570,28 @@ const experiences = [
 
   {
     id: "05",
+    date: "JUN 2026 — AUG 2026",
+    role: "Software Tester",
+    organization: "Independent",
+    type: "TESTING",
+
+    description:
+      "Tested peers' projects and reviewed sections of their code for errors and typos.",
+
+    impact:
+      "Tried edge cases to find inputs that break the programs.",
+
+    languages: ["Python", "C#", "Java"],
+
+    tags: [
+      "Code Review",
+      "Edge Cases",
+      "Debugging",
+    ],
+  },
+
+  {
+    id: "06",
     date: "APR 2026 — JUL 2026",
     role: "Founder & Owner",
     organization: "Tiger Detailing Auto Services",
@@ -590,7 +612,7 @@ const experiences = [
   },
 
   {
-    id: "06",
+    id: "07",
     date: "2022 — 2025",
     role: "Competitive Member",
     organization: "Ontario DECA",
@@ -611,7 +633,7 @@ const experiences = [
   },
 
   {
-    id: "07",
+    id: "08",
     date: "MAR 2026",
     role: "Case Competition Participant",
     organization: "1299E / 1220 Ivey Case Competition",
@@ -632,7 +654,7 @@ const experiences = [
   },
 
   {
-    id: "08",
+    id: "09",
     date: "2022 — 2025",
     role: "Ontario Scholar",
     organization: "High School Achievements",
@@ -642,7 +664,7 @@ const experiences = [
       "Graduated as an Ontario Scholar with a 4.0 high school GPA, and served as HSA club representative in 2023.",
 
     impact:
-      "Three-time member of the high school soccer team, reaching the ROPSSA playoff semi-finals once.",
+      "Three-time member of the high school soccer team, reaching the ROPSSAA playoff semi-finals once.",
 
     tags: [
       "Academics",
